@@ -3,7 +3,6 @@ tags:
   - Arista missing
   - FRR missing
   - Huawei VRP missing
-  - OpenBGPD missing
   - VyOS missing
   - RtBrick RBFS missing
 ---
@@ -175,4 +174,17 @@ Configuration examples:
     set policy-options policy-statement MY_INPUT_FILTER term MAX-LEN-PREFIXES-V6 from route-filter ::/0 prefix-length-range /49-/128
     set policy-options policy-statement MY_INPUT_FILTER term MAX-LEN-PREFIXES-V6 then trace
     set policy-options policy-statement MY_INPUT_FILTER term MAX-LEN-PREFIXES-V6 then reject
+    ```
+
+=== "OpenBGPd"
+    With only one peer it's easiest to simply add the allowed prefixlen to the allow rule:
+    ```
+    allow from group "example" inet prefixlen 8 - 24
+    allow from group "example" inet6 prefixlen 16 - 48
+    ```
+
+    With multiple peers, it becomes easier to use deny rules instead:
+    ```
+    deny quick from any inet4 prefixlen 8 >< 24
+    deny quick from any inet6 prefixlen 16 >< 48
     ```

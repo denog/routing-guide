@@ -1,7 +1,6 @@
 ---
 tags:
   - Huawei VRP missing
-  - OpenBGPD missing
   - RtBrick RBFS missing
 ---
 
@@ -521,4 +520,40 @@ In IPv6, there is a [similar list at IANA](http://www.iana.org/assignments/ipv6-
 
     add chain=DENOG-IN rule="if ( afi ipv4) { jump reject_bogon_prefixes4 }"
     add chain=DENOG-IN rule="if ( afi ipv6) { jump reject_bogon_prefixes6 }"
+    ```
+
+=== "OpenBGPd"
+    ```
+    prefix-set bogons {
+      0.0.0.0/8 or-longer		# 'this' network [RFC1122]
+      10.0.0.0/8 or-longer		# private space [RFC1918]
+      100.64.0.0/10 or-longer		# CGN Shared [RFC6598]
+      127.0.0.0/8 or-longer		# localhost [RFC1122]
+      169.254.0.0/16 or-longer	# link local [RFC3927]
+      172.16.0.0/12 or-longer		# private space [RFC1918]
+      192.0.0.0/24 or-longer     # Protocol Assignments [RFC6890]
+      192.0.2.0/24 or-longer		# TEST-NET-1 [RFC5737]
+      192.88.99.0/24 or-longer	# 6to4 anycast relay [RFC7526]
+      192.168.0.0/16 or-longer	# private space [RFC1918]
+      198.18.0.0/15 or-longer		# benchmarking [RFC2544]
+      198.51.100.0/24 or-longer	# TEST-NET-2 [RFC5737]
+      203.0.113.0/24 or-longer	# TEST-NET-3 [RFC5737]
+      224.0.0.0/4 or-longer		# multicast [RFC5771]
+      240.0.0.0/4 or-longer		# reserved for future use [RFC1112]
+      ::/8 or-longer			# IPv4-compatible, loopback, et al [RFC4291]
+      0100::/64 or-longer		# Discard-Only [RFC6666]
+      2001:2::/48 or-longer		# BMWG [RFC5180]
+      2001:10::/28 or-longer		# ORCHID [RFC4843]
+      2001:db8::/32 or-longer		# docu range [RFC3849]
+      2002::/16 or-longer		# 6to4 anycast relay [RFC7526]
+      3ffe::/16 or-longer		# old 6bone
+      3fff::/20 or-longer		# docu range [RFC9637]
+      5f00::/16 or-longer		# segment routing SRv6 SIDs [RFC9602]
+      fc00::/7 or-longer		# unique local unicast
+      fe80::/10 or-longer		# link local unicast
+      fec0::/10 or-longer		# old site local unicast
+      ff00::/8 or-longer		# multicast
+    }
+
+    deny quick from any prefix-set bogons
     ```

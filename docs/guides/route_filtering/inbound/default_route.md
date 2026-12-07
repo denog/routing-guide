@@ -3,7 +3,6 @@ tags:
   - Arista missing
   - Huawei VRP missing
   - Nokia SR OS missing
-  - OpenBGPD missing
   - RtBrick RBFS missing
 ---
 
@@ -162,4 +161,13 @@ On the other hand, if you want the full routing table, you should not accept any
     /routing/filter/rule/
     add chain=DENOG-IN rule="if ( afi ipv4 && dst == 0.0.0.0/0 ) { reject }"
     add chain=DENOG-IN rule="if ( afi ipv6 && dst == ::/0 ) { reject }"
+    ```
+
+=== "OpenBGPd"
+    ```
+    prefix-set default {
+        0.0.0.0/0
+        ::/0
+    }
+    deny quick from ebgp prefix-set default
     ```

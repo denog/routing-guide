@@ -6,7 +6,6 @@ tags:
   - Huawei VRP missing
   - Junos missing
   - Nokia SR OS missing
-  - OpenBGPD missing
   - VyOS missing
   - RtBrick RBFS missing
 ---
@@ -132,4 +131,19 @@ With RPKI it is possible to validate the origin AS of a BGP announcement. This i
     add chain=check_rpki rule="if (rpki invalid) { reject } else { return }"
 
     add chain=DENOG-IN rule="jump check_rpki"
+    ```
+
+=== "OpenBGPd"
+    OpenBGPd relies on RPKI data generated via `rpki-client`.
+    The `root` crontab on OpenBSD by default contains this line, which can be uncommented to automatically run rpki-client:
+    ```
+    #~      *       *       *       *       -ns rpki-client -v && bgpctl reload
+    ```
+    The resource consumption of rpki-client is too high for systems with less than 2GB of RAM.
+    In this case rpki-client can be run on a more powerful machine and the `/var/db/rpki-client/openbgpd` can be transferred to the routers via rsync.
+
+    To include the rpki data and deny invalid routes, add this to `bgpd.conf`:
+    ```
+    include "/var/db/rpki-client/openbgpd"
+    deny quick from ebgp ovs invalid
     ```
