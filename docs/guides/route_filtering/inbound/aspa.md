@@ -6,7 +6,6 @@ tags:
   - Huawei VRP missing
   - Junos missing
   - Nokia SR OS missing
-  - OpenBGPD missing
   - VyOS missing
   - RtBrick RBFS missing
   - FRRouting missing
@@ -92,4 +91,19 @@ For BIRD2/3 the functions `aspa_check_downstream`, `aspa_check_upstream( table )
         };
       };
     }
+    ```
+
+=== "OpenBGPd"
+    OpenBGPd relies on ASPA data generated via `rpki-client`.
+    The `root` crontab on OpenBSD by default contains this line, which can be uncommented to automatically run rpki-client:
+    ```
+    #~      *       *       *       *       -ns rpki-client -v && bgpctl reload
+    ```
+    The resource consumption of rpki-client is too high for systems with less than 2GB of RAM.
+    In this case rpki-client can be run on a more powerful machine and the `/var/db/rpki-client/openbgpd` can be transferred to the routers via rsync.
+
+    To include the ASPA data and deny invalid routes, add this to `bgpd.conf`:
+    ```
+    include "/var/db/rpki-client/openbgpd"
+    deny quick from ebgp avs invalid
     ```

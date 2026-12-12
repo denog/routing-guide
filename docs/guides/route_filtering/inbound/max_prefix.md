@@ -1,7 +1,6 @@
 ---
 tags:
   - Huawei VRP missing
-  - OpenBGPD missing
   - RtBrick RBFS missing
 ---
 
@@ -135,4 +134,11 @@ Configuration examples:
     router bgp 64500
     ...
     neighbor 198.51.100.1 maximum-routes 1000 warning-limit 95 percent warning-only
+    ```
+
+=== "OpenBGPd"
+    Add this line inside of the group or neighbor block that it should apply to.
+    It shuts down the session when 1000 prefixes are received and is restarted after one hour:
+    ```
+    max-prefix 1000 restart 60
     ```

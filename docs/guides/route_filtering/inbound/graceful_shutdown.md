@@ -7,7 +7,6 @@ tags:
   - Junos missing
   - Mikrotik missing
   - Nokia SR OS missing
-  - OpenBGPD missing
   - RtBrick RBFS missing
 ---
 
@@ -53,4 +52,9 @@ BGP-Graceful-Shutdown is a mechanism defined in [RFC6198](https://www.rfc-editor
     `configure` to make changes. Use `commit` to apply them and `save` to keep them after reboot.
     ```
     set protocols bgp parameters graceful-shutdown
+    ```
+
+=== "OpenBGPd"
+    ```
+    match from ebgp community GRACEFUL_SHUTDOWN set { localpref 0 }
     ```
