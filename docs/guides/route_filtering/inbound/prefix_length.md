@@ -185,6 +185,6 @@ Configuration examples:
 
     With multiple peers, it becomes easier to use deny rules instead:
     ```
-    deny quick from any inet4 prefixlen 8 >< 24
+    deny quick from any inet prefixlen 8 >< 24
     deny quick from any inet6 prefixlen 16 >< 48
     ```
