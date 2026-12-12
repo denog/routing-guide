@@ -1,7 +1,6 @@
 ---
 tags:
   - Huawei VRP missing
-  - OpenBGPD missing
   - RtBrick RBFS missing
 ---
 
@@ -135,6 +134,11 @@ The AS PATH in the DFZ[^1] can become very long. At some point this can become a
     ```
     /routing/filter/rule/
     add chain=DENOG-IN rule="if ( bgp-path-len > 50 ) { reject }"
+    ```
+
+=== "OpenBGPd"
+    ```
+    deny quick from any max-as-len 50
     ```
 
 [^1]: Default Free Zone

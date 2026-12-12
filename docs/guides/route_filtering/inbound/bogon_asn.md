@@ -2,7 +2,6 @@
 tags:
   - Cisco missing
   - Huawei VRP missing
-  - OpenBGPD missing
   - RtBrick RBFS missing
 ---
 
@@ -242,4 +241,11 @@ Bogon AS are autonomous systems which are used for test or demo applications. Th
 
     /routing/filter/rule/
     add chain=DENOG-IN rule="if ( bgp-as-path [[:BOGON_ASNS:]] ) { reject }"    
+    ```
+
+=== "OpenBGPd"
+    ```
+    deny quick from any AS 23456
+    deny quick from any AS 64496 - 131071
+    deny quick from any AS 4200000000 - 4294967295
     ```

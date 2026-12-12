@@ -3,7 +3,6 @@ tags:
   - Huawei VRP missing
   - Mikrotik missing
   - Nokia SR OS missing
-  - OpenBGPD missing
   - RtBrick RBFS missing
 ---
 
@@ -128,3 +127,10 @@ BGP Communities can give a lot of information about a prefix, for example where 
 
 === "VyOS"
     The current VyOS configuration schema does not allow to limit the number of communities.
+
+=== "OpenBGPd"
+    ```
+    match from any max-communities 100 set { community delete *:* }
+    match from any max-ext-communities 100 set { ext-community delete * * }
+    match from any max-large-communities 100 set { large-community delete *:*:* }
+    ```

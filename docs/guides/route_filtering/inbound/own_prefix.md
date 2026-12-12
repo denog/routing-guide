@@ -4,7 +4,6 @@ tags:
   - Cisco missing
   - Huawei VRP missing
   - Nokia SR OS missing
-  - OpenBGPD missing
   - RtBrick RBFS missing
 ---
 
@@ -155,4 +154,13 @@ Your own networks should be stored in lists and then used in policy for external
         };
       }
     }
+    ```
+
+=== "OpenBGPd"
+    ```
+    prefix-set mynetworks {
+        <PLEASE INSERT YOUR PREFIX HERE>
+    }
+
+    deny quick from ebgp prefix-set mynetworks or-longer
     ```
